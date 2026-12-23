@@ -1,6 +1,9 @@
 
 from fastapi import FastAPI
 from app.api.routes import router
+from app.database import init_db
+
+
 
 app = FastAPI(
     title="Cloud Document Summarization Service",
@@ -10,6 +13,8 @@ app = FastAPI(
 
 # Connect API routes
 app.include_router(router)
+
+init_db()
 
 
 @app.get("/")
