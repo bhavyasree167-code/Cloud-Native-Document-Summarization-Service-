@@ -5,3 +5,4 @@ python-multipart
 pymupdf
 python-dotenv
 pytest
+google-genai

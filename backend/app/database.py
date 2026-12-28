@@ -1,8 +1,17 @@
 
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parents[1] / "summaries.db"
+# Database path (supports local and Docker environments)
+DB_PATH = Path(
+    os.getenv(
+        "DB_PATH",
+        str(Path(__file__).resolve().parents[1] / "summaries.db")
+    )
+)
+
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 def get_connection():
@@ -104,6 +113,7 @@ def get_all_summaries():
     connection.close()
 
     return [dict(row) for row in summaries]
+
 
 def get_document_by_id(document_id):
     connection = get_connection()

@@ -4,6 +4,10 @@
 .env.*
 !.env.example
 
+# Streamlit secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+
 # Python
 __pycache__/
 *.py[cod]
